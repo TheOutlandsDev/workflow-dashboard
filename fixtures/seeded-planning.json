@@ -1,0 +1,73 @@
+{
+  "planning_date": "2026-12-29",
+  "view_name": "Workshop next seven days",
+  "archive_reference": "OW-1004",
+  "tasks": [
+    {
+      "reference": "OW-1001",
+      "title": "Review the fictional lantern sketch",
+      "description": "Invented task already past its due date.",
+      "project": "Relay",
+      "assignee": "Unassigned",
+      "priority": "high",
+      "status": "backlog",
+      "due_date": "2026-12-28"
+    },
+    {
+      "reference": "OW-1002",
+      "title": "Label the demonstration drawers",
+      "description": "Invented task due on the planning day.",
+      "project": "Relay",
+      "assignee": "Unassigned",
+      "priority": "medium",
+      "status": "in_progress",
+      "due_date": "2026-12-29"
+    },
+    {
+      "reference": "OW-1003",
+      "title": "Draft the sample inventory card",
+      "description": "Invented task at the start of the upcoming window.",
+      "project": "Relay",
+      "assignee": "Unassigned",
+      "priority": "medium",
+      "status": "backlog",
+      "due_date": "2026-12-30"
+    },
+    {
+      "reference": "OW-1004",
+      "title": "Review the fictional display board",
+      "description": "Invented task at the end of the upcoming window.",
+      "project": "Relay",
+      "assignee": "Unassigned",
+      "priority": "high",
+      "status": "review",
+      "due_date": "2027-01-05"
+    },
+    {
+      "reference": "OW-1005",
+      "title": "Prepare the sample sign",
+      "description": "Invented task one day beyond the upcoming window.",
+      "project": "Relay",
+      "assignee": "Unassigned",
+      "priority": "low",
+      "status": "backlog",
+      "due_date": "2027-01-06"
+    },
+    {
+      "reference": "OW-1006",
+      "title": "Log an idea for the fictional workshop",
+      "description": "Invented task without a due date.",
+      "project": "Relay",
+      "assignee": "Unassigned",
+      "priority": "low",
+      "status": "backlog",
+      "due_date": null
+    }
+  ],
+  "views": {
+    "overdue": ["OW-1001"],
+    "today": ["OW-1002"],
+    "next_7_days": ["OW-1003", "OW-1004"],
+    "no_due_date": ["OW-1006"]
+  }
+}

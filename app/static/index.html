@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242A30">
+  <title>Workflow · OUTLANDS</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workflow</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="/" aria-label="OUTLANDS Workflow home">
+      <img src="/static/mark.svg" width="35" height="35" alt="">
+      <span><strong>OUTLANDS</strong><small>BEYOND THE WALL</small></span>
+    </a>
+    <div class="workspace-label">YOUR WORKSPACE</div>
+    <button class="nav-item selected" id="all-projects" type="button" aria-pressed="true"><span class="nav-icon" aria-hidden="true">▦</span> Workflow <span class="nav-count" id="nav-total">—</span></button>
+    <button class="archive-nav" id="show-archive" type="button"><span>Archived tasks</span><span id="nav-archived">—</span></button>
+    <div class="project-nav-heading">PROJECTS <span aria-hidden="true">/ 03</span></div>
+    <div id="project-nav" class="project-nav"></div>
+    <div class="sidebar-bottom">
+      <div class="workspace-card"><span class="workspace-avatar" aria-hidden="true">O.</span><div><strong>OUTLANDS Lab</strong><span>Fictional workspace</span></div></div>
+      <div class="connection" id="connection"><span class="connection-dot" aria-hidden="true"></span><span id="connection-label">Connecting to local API</span></div>
+      <button type="button" class="about-link" id="open-about">About this workspace <span aria-hidden="true">↗</span></button>
+    </div>
+  </aside>
+
+  <div class="page-shell">
+    <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-separator" aria-hidden="true">/</span><strong>Workflow</strong></div><span class="demo-badge"><span aria-hidden="true">◈</span> FICTIONAL DATA · LOCAL DEMO</span></header>
+    <main id="main" tabindex="-1">
+      <div class="page-heading"><div><div class="eyebrow">A CLEARER WAY FORWARD</div><h1>Workflow</h1><p>From the first idea to the final detail. Keep the work moving.</p></div><button type="button" class="button primary" id="new-task" disabled><span aria-hidden="true">＋</span> New task</button></div>
+      <section class="metrics" aria-label="Workspace overview">
+        <article class="metric"><span class="metric-label">Open tasks <span aria-hidden="true">↗</span></span><strong id="metric-open">—</strong><span class="metric-caption">Across the workspace</span></article>
+        <article class="metric"><span class="metric-label">In progress <span class="metric-gold" aria-hidden="true">◉</span></span><strong id="metric-progress">—</strong><span class="metric-caption">Currently active</span></article>
+        <article class="metric"><span class="metric-label">Blocked <span class="metric-rust" aria-hidden="true">◇</span></span><strong id="metric-blocked">—</strong><span class="metric-caption">Need attention</span></article>
+        <article class="metric metric-completion"><span class="metric-label">Completion <span aria-hidden="true">✓</span></span><strong id="metric-completion">—</strong><div class="progress-track" aria-hidden="true"><div id="completion-bar" class="progress-fill"></div></div><span class="metric-caption" id="completion-caption">Workspace progress</span></article>
+      </section>
+      <div id="overview-error" class="subtle-error" hidden></div>
+
+      <section class="panel workload-panel" id="workload-panel" aria-labelledby="workload-heading" aria-describedby="workload-description">
+        <div class="panel-heading workload-heading"><div><div class="eyebrow">PEOPLE &amp; PRIORITIES</div><h2 id="workload-heading">Open workload</h2></div><p id="workload-scope" class="workload-scope">All projects</p></div>
+        <p class="workload-description" id="workload-description">Counts follow project selection only, independent of other task filters. Done and archived tasks are excluded. Choose an assignee to filter tasks below.</p>
+        <div class="workload-rows" id="workload-rows" aria-busy="true"><p class="workload-message" role="status">Loading workload…</p></div>
+        <p class="workload-hint" id="workload-hint" role="status" aria-live="polite">The workload UTC planning day will appear when counts load.</p>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="tasks-panel panel" aria-labelledby="tasks-heading">
+          <div class="panel-heading task-panel-heading"><div><h2 id="tasks-heading">All tasks <span class="count-pill" id="task-count">—</span></h2><p id="tasks-subtitle">Filter and open tasks to review their next step.</p></div><div class="view-switch" role="group" aria-label="Task view"><button type="button" class="view-button active" id="list-view" aria-pressed="true"><span aria-hidden="true">☷</span> List</button><button type="button" class="view-button" id="board-view" aria-pressed="false"><span aria-hidden="true">▥</span> Board</button></div></div>
+          <div class="toolbar"><label class="search-field"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.5"></circle><path d="m12.5 12.5 4.4 4.4"></path></svg><input type="search" id="search" placeholder="Search tasks…" maxlength="100" aria-label="Search task title, description or reference"></label><label class="filter-field"><span class="visually-hidden">Filter by status</span><select id="status-filter"><option value="">All statuses</option></select></label><label class="filter-field"><span class="visually-hidden">Filter by priority</span><select id="priority-filter"><option value="">All priorities</option></select></label><label class="filter-field assignee-filter"><span class="visually-hidden">Filter by assignee</span><select id="assignee-filter"><option value="">All assignees</option></select></label><label class="filter-field archive-filter"><span class="visually-hidden">Filter by archive</span><select id="archive-filter"><option value="active">Active tasks</option><option value="archived">Archived tasks</option><option value="all">Active and archived</option></select></label></div>
+          <div class="planning-toolbar">
+            <label class="filter-field planning-field" for="due-filter"><span>Due date view</span><select id="due-filter" aria-describedby="planning-hint"><option value="all">All due dates</option><option value="overdue">Overdue</option><option value="today">Today</option><option value="next_7_days">Next 7 days</option><option value="no_due_date">No due date</option></select></label>
+            <label class="filter-field planning-field" for="sort-filter"><span>Sort tasks</span><select id="sort-filter"><option value="updated">Recently updated</option><option value="due_date">Due date soonest</option></select></label>
+            <p class="planning-hint" id="planning-hint" role="status" aria-live="polite">The UTC planning day will appear when tasks load. Next 7 days starts tomorrow. Due date views include all selected statuses.</p>
+          </div>
+          <details class="saved-views" id="saved-views-panel">
+            <summary id="saved-views-summary">Saved views <span class="count-pill" id="saved-view-count">0</span></summary>
+            <div class="saved-view-body">
+              <p class="saved-view-help">Keep names, filters (including search text), sorting and layout in this browser only. Task records and drafts are not stored here.</p>
+              <div class="saved-view-fields"><label for="saved-view-select">Saved view<select id="saved-view-select"><option value="">Choose a saved view</option></select></label><label for="saved-view-name">View name<input id="saved-view-name" maxlength="50" autocomplete="off" placeholder="For example: Unassigned backlog"></label></div>
+              <div class="saved-view-actions"><button type="button" class="button primary" id="save-current-view" disabled>Save current view</button><button type="button" class="button secondary" id="load-saved-view" disabled>Load view</button><button type="button" class="button secondary" id="rename-saved-view" disabled>Rename view</button><button type="button" class="text-button" id="delete-saved-view" disabled>Delete view</button><button type="button" class="text-button" id="undo-delete-view" hidden>Undo delete</button><button type="button" class="text-button" id="retry-saved-views" hidden>Retry saved views</button></div>
+              <div class="saved-delete-confirm" id="saved-delete-confirm" role="group" aria-label="Delete saved view confirmation" hidden><p id="saved-delete-question"></p><button type="button" class="button secondary" id="confirm-delete-view">Confirm delete view</button><button type="button" class="text-button" id="cancel-delete-view">Keep view</button></div>
+              <p class="saved-view-status" id="saved-view-status" role="status" aria-live="polite"></p>
+            </div>
+          </details>
+          <div class="results-region" id="results-region" aria-busy="true"><div class="state-message"><span class="loading-dot" aria-hidden="true"></span><h3>Loading your workspace</h3><p>Getting the latest tasks.</p></div></div>
+          <div class="table-footer"><span id="results-summary" role="status" aria-live="polite">Connecting…</span><button type="button" class="text-button" id="clear-filters" hidden>Clear filters</button><span class="table-footer-note">One next step at a time.</span></div>
+        </section>
+        <aside class="workspace-aside" aria-label="Projects and activity">
+          <section class="panel project-panel"><div class="panel-heading compact"><div><div class="eyebrow">THE BIG PICTURE</div><h2>Project pulse</h2></div><span class="small-square" aria-hidden="true">↗</span></div><div id="project-pulse" class="project-pulse"><p class="muted">Loading projects…</p></div></section>
+          <section class="panel activity-panel"><div class="panel-heading compact"><div><div class="eyebrow">ACROSS THE WORKSPACE</div><h2>Recent activity</h2></div></div><div id="activity" class="activity-list"><p class="muted">Loading activity…</p></div></section>
+          <div class="quiet-note"><span class="quiet-rule"></span><p>Build with purpose.<br><strong>Move beyond the wall.</strong></p></div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>OUTLANDS <span aria-hidden="true">/</span> WORKFLOW</span><span>Local, single-user demo <span aria-hidden="true">·</span> Licensing unassigned</span></footer>
+    </main>
+  </div>
+
+  <dialog id="create-dialog" aria-labelledby="create-heading"><div class="dialog-header"><div><div class="eyebrow">MAKE ROOM FOR WHAT’S NEXT</div><h2 id="create-heading">New task</h2></div><button class="icon-button" type="button" data-close="create-dialog" aria-label="Close new task">×</button></div><p class="dialog-intro">Add a clear next step to this fictional workspace.</p><form id="create-form" novalidate><div id="create-error" class="error-banner" role="alert" hidden></div><div class="form-field"><label for="task-title">Task title <span aria-hidden="true">*</span></label><input id="task-title" name="title" minlength="3" maxlength="100" required placeholder="What needs to happen?"><span class="field-error" id="error-title"></span></div><div class="form-field"><label for="task-description">Description <span class="optional">Optional</span></label><textarea id="task-description" name="description" rows="3" maxlength="2000" placeholder="Add a little context or a useful definition of done."></textarea><span class="field-error" id="error-description"></span></div><div class="form-grid"><div class="form-field"><label for="task-project">Project <span aria-hidden="true">*</span></label><select id="task-project" name="project" required></select><span class="field-error" id="error-project"></span></div><div class="form-field"><label for="task-assignee">Assignee</label><select id="task-assignee" name="assignee"></select><span class="field-error" id="error-assignee"></span></div><div class="form-field"><label for="task-priority">Priority</label><select id="task-priority" name="priority"></select><span class="field-error" id="error-priority"></span></div><div class="form-field"><label for="task-due">Due date <span class="optional">Optional</span></label><input id="task-due" name="due_date" type="date" min="2000-01-01" max="2100-12-31"><span class="field-error" id="error-due_date"></span></div></div><div class="form-note"><span class="note-icon" aria-hidden="true">○</span> New tasks start in Backlog. You can move them forward from task details.</div><div class="dialog-actions"><button type="button" class="button secondary" data-close="create-dialog">Cancel</button><button type="submit" class="button primary" id="create-submit">Create task <span aria-hidden="true">↗</span></button></div></form></dialog>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-heading"><div class="dialog-header"><span class="eyebrow" id="detail-reference">TASK DETAILS</span><button class="icon-button" type="button" data-close="detail-dialog" aria-label="Close task details">×</button></div><div id="detail-content"><h2 id="detail-heading">Task details</h2></div></dialog>
+
+  <dialog id="about-dialog" aria-labelledby="about-heading"><div class="dialog-header"><div><div class="eyebrow">BEHIND THE WORKSPACE</div><h2 id="about-heading">A small system. A complete workflow.</h2></div><button class="icon-button" type="button" data-close="about-dialog" aria-label="Close workspace information">×</button></div><div class="about-copy"><p>OUTLANDS Workflow is a local, single-user engineering demonstration using fictional projects, people and tasks.</p><p>The browser talks to a Python API backed by a SQL database. Creating, editing, moving, archiving and restoring tasks save local records and history. Archived tasks keep their status and return to the workflow when restored. Project progress counts active tasks.</p><p>This demo has no accounts, shared access, notifications or production deployment. It sends no analytics and loads no third-party assets.</p><div class="form-note">Licensed under Apache-2.0. The local preview stores fictional task data on your device.</div></div><div class="dialog-actions"><button type="button" class="button primary" data-close="about-dialog">Back to work</button></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

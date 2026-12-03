@@ -1,0 +1,7 @@
+# Python 3.12 browser test environment; preserve the unit/runtime dependency pins.
+-r requirements-dev.lock
+
+# Playwright's released runtime dependencies, all pinned for this environment.
+greenlet==3.5.6
+playwright==1.64.1
+pyee==14.0.0
